@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: helm-apps
+  namespace: argocd
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/gtamilvanan17/k8s-applications.git
+        revision: deployments
+        directories:
+          - path: "*"
+  template:
+    metadata:
+      name: '{{path.basename}}'
+    spec:
+      project: default
+      sources:
+        # 1. Helm chart from k8s-helm-chart branch
+        - repoURL: https://github.com/gtamilvanan17/k8s-applications.git
+          targetRevision: k8s-helm-chart
+          path: .
+
+        # 2. Values from deployments branch
+        - repoURL: https://github.com/gtamilvanan17/k8s-applications.git
+          targetRevision: deployments
+          ref: values
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

@@ -1,0 +1,9 @@
+1. Get the application URL by running these commands:
+
+  export POD_NAME=$(kubectl get pods --namespace {{ .Release.Namespace }} -l "app={{ include "helm-chart.fullname" . }}" -o jsonpath="{.items[0].metadata.name}")
+  echo "Visit your application by forwarding port:"
+  kubectl port-forward $POD_NAME 8080:{{ .Values.service.port }} --namespace {{ .Release.Namespace }}
+
+2. If ingress is enabled, it should be reachable via:
+
+  http://<your-ingress-domain>/

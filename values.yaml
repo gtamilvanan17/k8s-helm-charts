@@ -1,0 +1,85 @@
+replicaCount: 1
+
+namespace: ""  # Optional. If empty, uses Argo CD's default namespace logic.
+
+image:
+  repository: nginx
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# fullnameOverride: "custom-app-name"
+
+# command: ["/app"]
+# args: ["--port=8080"]
+
+service:
+  enabled: true
+  type: ClusterIP  # Options: ClusterIP, NodePort, LoadBalancer
+  port: 80
+  nodePort: null   # Only if type is NodePort
+
+# ingress:
+#   enabled: true
+#   className: nginx
+#   annotations: {}
+#   hosts:
+#     - host: app.example.com
+#       paths:
+#         - path: /
+#           pathType: Prefix
+#   tls: []
+
+# env:
+#   - name: ENV_VAR
+#     value: "value"
+
+# configmap:
+#   enabled: true
+#   data:
+#     config.json: |
+#       {
+#         "debug": true
+#       }
+
+# secret:
+#   enabled: true
+#   data:
+#     SECRET_KEY: "base64encodedvalue"
+
+# pvc:
+#   enabled: true
+#   storageClassName: "standard"
+#   accessModes: ["ReadWriteOnce"]
+#   size: 1Gi
+
+# resources:
+#   limits:
+#     cpu: 500m
+#     memory: 512Mi
+#   requests:
+#     cpu: 250m
+#     memory: 256Mi
+
+# nodeSelector: {}
+# tolerations: []
+# affinity: {}
+
+# hpa:
+#   enabled: true
+#   minReplicas: 1
+#   maxReplicas: 5
+#   targetCPUUtilizationPercentage: 80
+
+# livenessProbe:
+#   httpGet:
+#     path: /
+#     port: 80
+#   initialDelaySeconds: 10
+#   periodSeconds: 10
+
+# readinessProbe:
+#   httpGet:
+#     path: /
+#     port: 80
+#   initialDelaySeconds: 5
+#   periodSeconds: 5
